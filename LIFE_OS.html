@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111318">
+<title>LIFE OS | برنامه‌ریز زندگی</title>
+<style>
+:root{--bg:#0e1015;--panel:#171a22;--panel2:#202430;--text:#f4f5f8;--muted:#9ba3b4;--line:#2b3040;--accent:#8b7cff;--good:#43c99a;--danger:#ff6b78;--shadow:0 12px 35px #0004}
+[data-theme="light"]{--bg:#f4f5f9;--panel:#fff;--panel2:#eef0f6;--text:#202331;--muted:#737b8d;--line:#e1e4ed;--accent:#6556e8;--good:#169c72;--danger:#d94a5b;--shadow:0 10px 28px #30305012}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.2s}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:980px;margin:auto;padding:18px 15px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 22px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#9b8cff,#5144c9);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 22px #7564ff55}
+h1{font-size:21px;margin:0;letter-spacing:1px} .sub{color:var(--muted);font-size:11px;margin-top:5px}
+.iconbtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hero{background:linear-gradient(120deg,#5145b9,#7a68ec 65%,#9a85ff);border-radius:22px;padding:20px;color:white;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff30;border-radius:50%;left:-55px;top:-85px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 50px #ffffff08}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.date{font-size:13px;opacity:.9}.greeting{font-size:22px;font-weight:bold;margin:13px 0 5px}.hero p{font-size:12px;opacity:.85;margin:0}
+.progress-wrap{margin-top:20px;background:#ffffff35;border-radius:20px;height:9px;overflow:hidden}.progress{height:100%;width:0;background:white;border-radius:20px;transition:.3s}
+.progress-meta{display:flex;justify-content:space-between;font-size:11px;margin-top:8px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.section-head h2{font-size:15px;margin:0}.muted{color:var(--muted);font-size:11px}
+.tabs,.filters{display:flex;gap:7px;overflow:auto;padding:3px 0 8px}
+.tab,.filter{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12px}
+.tab.active,.filter.active{background:var(--accent);border-color:var(--accent);color:white}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.primary{background:var(--accent);color:white;border-radius:12px;padding:11px 15px;font-size:12px;font-weight:bold}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.stat b{font-size:20px;display:block;margin-top:8px}.stat span{font-size:11px;color:var(--muted)}
+.list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px}
+.check{width:23px;height:23px;flex:none;border:2px solid var(--muted);border-radius:8px;background:transparent;color:white;display:grid;place-items:center}
+.task.done .check{background:var(--good);border-color:var(--good)}.task.done .task-title{text-decoration:line-through;color:var(--muted)}
+.task-info{min-width:0;flex:1}.task-title{font-size:13px;font-weight:bold}.task-meta{font-size:10px;color:var(--muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-left:5px}.task-actions{display:flex;gap:5px}.mini{background:var(--panel2);color:var(--muted);border-radius:9px;padding:7px;font-size:11px}
+.empty{text-align:center;padding:30px 15px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:15px;font-size:12px}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(78px,1fr));gap:7px;overflow:auto}.day-col{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;min-height:110px}.day-col strong{font-size:11px}.day-col small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.day-chip{font-size:10px;background:var(--panel2);border-radius:7px;padding:6px;margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.month-cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:65px;padding:7px;font-size:11px}.month-cell.today{border-color:var(--accent)}.month-cell .count{color:var(--accent);font-size:10px;margin-top:8px}
+.modal-back{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal-back.show{display:flex}.modal{width:min(100%,520px);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow);max-height:92vh;overflow:auto}.modal h3{margin:0 0 15px;font-size:17px}
+.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:11px;outline:none}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal-actions{display:flex;gap:8px;margin-top:17px}.modal-actions button{flex:1}
+.notice{color:var(--muted);font-size:10px;line-height:1.8;margin-top:18px;text-align:center}
+@media(min-width:700px){.app{padding:25px}.modal-back{align-items:center}.hero{padding:25px}.task{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>LIFE OS</h1><div class="sub">مدیریت هوشمند زندگی تو</div></div></div>
+ <button class="iconbtn" id="themeBtn" title="تغییر تم">☼ / ☾</button>
+</header>
+<section class="hero">
+ <div class="hero-top"><span class="date" id="todayText">امروز</span><span>✦ LIFE DASHBOARD</span></div>
+ <div class="greeting">امروزت رو بساز.</div><p id="heroSub">قدم‌های کوچک، پیشرفت‌های بزرگ.</p>
+ <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+ <div class="progress-meta"><span id="progressLabel">۰٪ انجام شده</span><span id="progressCount">۰ از ۰ کار</span></div>
+</section>
+<div class="stats">
+ <div class="stat"><span>کارهای امروز</span><b id="totalStat">۰</b></div>
+ <div class="stat"><span>انجام‌شده</span><b id="doneStat">۰</b></div>
+ <div class="stat"><span>زمان برنامه‌ریزی</span><b id="timeStat">۰ دقیقه</b></div>
+</div>
+<div class="section-head"><h2>نمای برنامه</h2><span class="muted">روز، هفته یا ماه</span></div>
+<div class="tabs" id="viewTabs">
+ <button class="tab active" data-view="day">امروز</button><button class="tab" data-view="week">هفته</button><button class="tab" data-view="month">ماه</button>
+</div>
+<div class="toolbar" style="justify-content:space-between;margin:8px 0 12px">
+ <div class="toolbar"><button class="secondary" id="prevBtn">قبلی</button><button class="secondary" id="todayBtn">امروز</button><button class="secondary" id="nextBtn">بعدی</button></div>
+ <button class="primary" id="addBtn">＋ افزودن برنامه</button>
+</div>
+<div id="viewArea"></div>
+<div class="section-head"><h2>دسته‌بندی‌ها</h2><button class="secondary" id="manageCats">مدیریت دسته‌ها</button></div>
+<div class="filters" id="filters"></div>
+<div class="section-head"><h2 id="listTitle">برنامه‌های امروز</h2><span class="muted">برای تغییر، ویرایش را بزن</span></div>
+<div class="list" id="taskList"></div>
+<div class="notice">اطلاعات روی همین دستگاه ذخیره می‌شود. برای حفظ اطلاعات، هر از گاهی از بخش پشتیبان‌گیری خروجی بگیر.</div>
+<div class="toolbar" style="justify-content:center;margin-top:12px"><button class="secondary" id="exportBtn">خروجی پشتیبان</button><button class="secondary" id="importBtn">بازیابی پشتیبان</button><input id="importFile" type="file" accept="application/json" hidden></div>
+</div>
+
+<div class="modal-back" id="taskModal"><div class="modal">
+ <h3 id="modalTitle">افزودن برنامه</h3>
+ <div class="field"><label>عنوان فعالیت</label><input id="taskName" placeholder="مثلاً مطالعه زبان انگلیسی"></div>
+ <div class="formrow">
+  <div class="field"><label>دسته‌بندی</label><select id="taskCat"></select></div>
+  <div class="field"><label>تاریخ</label><input id="taskDate" type="date"></div>
+ </div>
+ <div class="formrow">
+  <div class="field"><label>ساعت شروع</label><input id="taskStart" type="time" value="08:00"></div>
+  <div class="field"><label>ساعت پایان</label><input id="taskEnd" type="time" value="09:00"></div>
+ </div>
+ <div class="field"><label>توضیحات (اختیاری)</label><input id="taskNote" placeholder="جزئیات یا یادآوری..."></div>
+ <div class="modal-actions"><button class="primary" id="saveTask">ذخیره برنامه</button><button class="secondary" id="cancelTask">انصراف</button></div>
+</div></div>
+<div class="modal-back" id="catModal"><div class="modal">
+ <h3>مدیریت دسته‌بندی‌ها</h3><div id="catList"></div>
+ <div class="field"><label>نام دسته جدید</label><input id="newCat" placeholder="مثلاً مطالعه، خانواده، تفریح..."></div>
+ <div class="modal-actions"><button class="primary" id="addCat">افزودن دسته</button><button class="secondary" id="closeCats">بستن</button></div>
+</div></div>
+<script>
+const defaultCats=[
+ {name:"کار",color:"#6f91ff"},{name:"درس",color:"#a78bfa"},{name:"ورزش",color:"#39c99a"},
+ {name:"خواب",color:"#7d8ca8"},{name:"غذا",color:"#f0a34a"},{name:"زبان",color:"#e879b4"},
+ {name:"شخصی",color:"#55b9d0"},{name:"استراحت",color:"#9ba3b4"}
+];
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const dateISO=d=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+const parseDate=s=>new Date(s+"T12:00:00");
+let data=JSON.parse(localStorage.getItem("lifeos_data")||"null")||{tasks:[],cats:defaultCats,theme:"dark"};
+let view="day",anchor=new Date(),filter="همه",editId=null;
+function save(){localStorage.setItem("lifeos_data",JSON.stringify(data))}
+function catColor(name){return (data.cats.find(c=>c.name===name)||{color:"#8b7cff"}).color}
+function startOfWeek(d){let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function fmt(d,opt={weekday:"long",day:"numeric",month:"long"}){return new Intl.DateTimeFormat("fa-IR",opt).format(d)}
+function tasksFor(date){let key=dateISO(date);return data.tasks.filter(t=>t.date===key).sort((a,b)=>a.start.localeCompare(b.start))}
+function duration(t){let [h,m]=t.start.split(":").map(Number),[h2,m2]=t.end.split(":").map(Number);let v=h2*60+m2-(h*60+m);return v>0?v:0}
+function render(){
+ document.documentElement.dataset.theme=data.theme;
+ $("todayText").textContent=fmt(new Date());
+ let today=tasksFor(new Date()),done=today.filter(t=>t.done).length,total=today.length,pct=total?Math.round(done/total*100):0;
+ $("progressBar").style.width=pct+"%";$("progressLabel").textContent=fa(pct)+"٪ انجام شده";$("progressCount").textContent=fa(done)+" از "+fa(total)+" کار";
+ $("totalStat").textContent=fa(total);$("doneStat").textContent=fa(done);$("timeStat").textContent=fa(Math.round(today.reduce((s,t)=>s+duration(t),0)))+" دقیقه";
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ renderView();renderFilters();renderTasks();
+}
+function renderView(){
+ let area=$("viewArea");
+ if(view==="day"){
+  let list=tasksFor(anchor);area.innerHTML=`<div class="muted" style="margin:5px 2px 10px">${fmt(anchor,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><div class="list">${list.length?list.map(t=>`<div class="task"><span class="dot" style="background:${catColor(t.cat)}"></span><div class="task-info"><div class="task-title">${esc(t.name)}</div><div class="task-meta"><span>${t.start} – ${t.end}</span><span>${esc(t.cat)}</span></div></div><span class="muted">${t.done?"✓":""}</span></div>`).join(""):'<div class="empty">برای این روز برنامه‌ای ثبت نشده.</div>'}</div>`;
+ }else if(view==="week"){
+  let start=startOfWeek(anchor),days=Array.from({length:7},(_,i)=>{let d=new Date(start);d.setDate(d.getDate()+i);return d});
+  area.innerHTML=`<div class="week-grid">${days.map(d=>{let ts=tasksFor(d);return `<div class="day-col"><strong>${fmt(d,{weekday:"short"})}</strong><small>${fmt(d,{day:"numeric",month:"short"})}</small>${ts.slice(0,4).map(t=>`<div class="day-chip" title="${esc(t.name)}" style="border-right:3px solid ${catColor(t.cat)}">${t.start} ${esc(t.name)}</div>`).join("")}${ts.length>4?`<small>+${fa(ts.length-4)} مورد</small>`:""}</div>`}).join("")}</div>`;
+ }else{
+  let first=new Date(anchor.getFullYear(),anchor.getMonth(),1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+  let days=Array.from({length:42},(_,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);return d});
+  area.innerHTML=`<div class="muted" style="margin-bottom:9px">${fmt(anchor,{month:"long",year:"numeric"})}</div><div class="month-grid">${["د","س","چ","پ","ج","ش","ی"].map(x=>`<div class="muted" style="text-align:center;padding:5px">${x}</div>`).join("")}${days.map(d=>{let ts=tasksFor(d),same=d.getMonth()===anchor.getMonth();return `<div class="month-cell ${dateISO(d)===dateISO(new Date())?"today":""}" style="${same?"":"opacity:.35"}"><div>${fmt(d,{day:"numeric"})}</div>${ts.length?`<div class="count">${fa(ts.length)} برنامه</div>`:""}</div>`}).join("")}</div>`;
+ }
+}
+function renderFilters(){
+ $("filters").innerHTML=["همه",...data.cats.map(c=>c.name)].map(c=>`<button class="filter ${filter===c?"active":""}" data-filter="${esc(c)}">${esc(c)}</button>`).join("");
+ $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderFilters();renderTasks()});
+}
+function renderTasks(){
+ let ts=tasksFor(anchor).filter(t=>filter==="همه"||t.cat===filter);
+ $("listTitle").textContent="برنامه‌های "+(view==="day"?"این روز":view==="week"?"این بازه":"این ماه");
+ if(view==="week"){let s=startOfWeek(anchor),e=new Date(s);e.setDate(e.getDate()+6);ts=data.tasks.filter(t=>t.date>=dateISO(s)&&t.date<=dateISO(e)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).filter(t=>filter==="همه"||t.cat===filter)}
+ if(view==="month"){let s=new Date(anchor.getFullYear(),anchor.getMonth(),1),e=new Date(anchor.getFullYear(),anchor.getMonth()+1,0);ts=data.tasks.filter(t=>t.date>=dateISO(s)&&t.date<=dateISO(e)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).filter(t=>filter==="همه"||t.cat===filter)}
+ $("taskList").innerHTML=ts.length?ts.map(t=>`<div class="task ${t.done?"done":""}"><button class="check" data-check="${t.id}">${t.done?"✓":""}</button><div class="task-info"><div class="task-title"><span class="dot" style="background:${catColor(t.cat)}"></span>${esc(t.name)}</div><div class="task-meta"><span>${fmt(parseDate(t.date),{weekday:"short",day:"numeric",month:"short"})}</span><span>${t.start} – ${t.end}</span><span>${esc(t.cat)}</span>${t.note?`<span>${esc(t.note)}</span>`:""}</div></div><div class="task-actions"><button class="mini" data-edit="${t.id}">ویرایش</button><button class="mini" data-del="${t.id}">حذف</button></div></div>`).join(""):'<div class="empty">چیزی اینجا نیست؛ با «افزودن برنامه» شروع کن ✦</div>';
+ $("taskList").querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{let t=data.tasks.find(x=>x.id===b.dataset.check);t.done=!t.done;save();render()});
+ $("taskList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openTask(b.dataset.edit));
+ $("taskList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("این برنامه حذف شود؟")){data.tasks=data.tasks.filter(x=>x.id!==b.dataset.del);save();render()}});
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openTask(id=null){
+ editId=id;let t=id?data.tasks.find(x=>x.id===id):null;
+ $("modalTitle").textContent=t?"ویرایش برنامه":"افزودن برنامه";
+ $("taskName").value=t?.name||"";$("taskDate").value=t?.date||dateISO(anchor);$("taskStart").value=t?.start||"08:00";$("taskEnd").value=t?.end||"09:00";$("taskNote").value=t?.note||"";
+ $("taskCat").innerHTML=data.cats.map(c=>`<option>${esc(c.name)}</option>`).join("");$("taskCat").value=t?.cat||data.cats[0]?.name||"شخصی";
+ $("taskModal").classList.add("show");
+}
+function closeTask(){$("taskModal").classList.remove("show")}
+$("addBtn").onclick=()=>openTask();$("cancelTask").onclick=closeTask;
+$("saveTask").onclick=()=>{
+ let name=$("taskName").value.trim(),date=$("taskDate").value,start=$("taskStart").value,end=$("taskEnd").value;
+ if(!name||!date||!start||!end){alert("عنوان، تاریخ و ساعت را کامل کن.");return}
+ if(end<=start){alert("ساعت پایان باید بعد از ساعت شروع باشد.");return}
+ let item={id:editId||String(Date.now()),name,date,start,end,cat:$("taskCat").value,note:$("taskNote").value.trim(),done:editId?(data.tasks.find(x=>x.id===editId)?.done||false):false};
+ if(editId)data.tasks=data.tasks.map(t=>t.id===editId?item:t);else data.tasks.push(item);
+ anchor=parseDate(date);view="day";filter="همه";save();closeTask();render();
+};
+$("viewTabs").onclick=e=>{let b=e.target.closest("[data-view]");if(b){view=b.dataset.view;render()}};
+$("prevBtn").onclick=()=>move(-1);$("nextBtn").onclick=()=>move(1);$("todayBtn").onclick=()=>{anchor=new Date();render()};
+function move(n){if(view==="day")anchor.setDate(anchor.getDate()+n);else if(view==="week")anchor.setDate(anchor.getDate()+n*7);else anchor.setMonth(anchor.getMonth()+n);render()}
+$("themeBtn").onclick=()=>{data.theme=data.theme==="dark"?"light":"dark";save();render()};
+$("manageCats").onclick=()=>{renderCats();$("catModal").classList.add("show")};
+$("closeCats").onclick=()=>$("catModal").classList.remove("show");
+function renderCats(){$("catList").innerHTML=data.cats.map((c,i)=>`<div class="task" style="margin:7px 0"><span class="dot" style="background:${c.color}"></span><div class="task-info">${esc(c.name)}</div><button class="mini" data-catdel="${i}">حذف</button></div>`).join("");$("catList").querySelectorAll("[data-catdel]").forEach(b=>b.onclick=()=>{let c=data.cats[+b.dataset.catdel];if(data.tasks.some(t=>t.cat===c.name)){alert("اول برنامه‌های این دسته را به دسته دیگری منتقل یا حذف کن.");return}data.cats.splice(+b.dataset.catdel,1);save();renderCats();render()})}
+$("addCat").onclick=()=>{let name=$("newCat").value.trim();if(!name)return;if(data.cats.some(c=>c.name===name)){alert("این دسته از قبل وجود دارد.");return}let colors=["#6f91ff","#a78bfa","#39c99a","#f0a34a","#e879b4","#55b9d0"];data.cats.push({name,color:colors[data.cats.length%colors.length]});$("newCat").value="";save();renderCats();render()};
+$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="life-os-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.tasks)||!Array.isArray(x.cats))throw 0;if(confirm("اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟")){data=x;save();render()}}catch{alert("فایل پشتیبان معتبر نیست.")}e.target.value=""};
+render();
+</script>
+</body>
+</html>
